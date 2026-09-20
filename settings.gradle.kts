@@ -1,0 +1,1 @@
+rootProject.name = "COP4020"
