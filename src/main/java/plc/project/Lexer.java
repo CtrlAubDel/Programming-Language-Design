@@ -174,18 +174,20 @@ public final class Lexer {
     }
 
     public Token lexOperator() {
-        if (match("!", "=")
+    if (match("&", "&")
+        || match("\\|", "\\|")
+        || match("!", "=")
         || match("=", "=")
         || match("<", "=")
         || match(">", "=")) {
-            return chars.emit(Token.Type.OPERATOR);
-        }
+        return chars.emit(Token.Type.OPERATOR);
+    }
 
-        if (match("[+\\-*/^=<>!,;()]")) {
-            return chars.emit(Token.Type.OPERATOR);
-        }
+    if (match("[+\\-*/^=<>!,;():.]")) {
+        return chars.emit(Token.Type.OPERATOR);
+    }
 
-        throw new ParseException("Invalid operator", chars.index);
+    throw new ParseException("Invalid operator", chars.index);
     }
 
     /**
